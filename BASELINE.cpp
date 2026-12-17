@@ -70,11 +70,13 @@ int main() {
         cout << "\n=== Library Manager ===\n"
              << "1. Add book\n"
              << "2. Display all books\n"
+             << "3. Search book by id\n"
              << "0. Exit\n";
         choice = readInt("Choice: ");
         switch (choice) {
             case 1: addBook(); break;
             case 2: displayBooks(); break;
+            case 3: searchBook(); break;
             case 0: cout << "Goodbye!\n"; break;
             default: cout << "Invalid option.\n";
         }
