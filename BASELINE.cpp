@@ -47,6 +47,21 @@ void displayBooks() {
         cout << b.id << " | " << b.title << " | " << b.author << " | "
              << (b.available ? "Available" : "Issued") << "\n";
     }
+    Book* findBook(int id) {
+    for (Book& b : library)
+        if (b.id == id) return &b;
+    return nullptr;
+}
+void searchBook() {
+    int id = readInt("Enter id to search: ");
+    Book* b = findBook(id);
+    if (!b) {
+        cout << "No book with id " << id << ".\n";
+        return;
+    }
+    cout << b->id << " | " << b->title << " | " << b->author << " | "
+         << (b->available ? "Available" : "Issued") << "\n";
+}
 }
 
 int main() {
